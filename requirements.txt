@@ -1,0 +1,6 @@
+crewai[tools]>=0.108.0
+litellm>=1.80.0
+python-dotenv>=1.0.0
+rich>=13.0.0
+duckduckgo-search>=7.0.0
+requests>=2.31.0
