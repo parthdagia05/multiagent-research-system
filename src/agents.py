@@ -1,5 +1,3 @@
-"""Agent definitions for the research crew."""
-
 from crewai import Agent
 
 from config.settings import get_llm
@@ -7,7 +5,7 @@ from src.tools import get_search_tool, save_report_tool
 
 
 def create_research_agent() -> Agent:
-    """Create the Senior Research Analyst agent."""
+    """create the senior research analyst agent."""
     return Agent(
         role="Senior Research Analyst",
         goal=(
@@ -33,7 +31,7 @@ def create_research_agent() -> Agent:
 
 
 def create_analysis_agent() -> Agent:
-    """Create the Strategic Business Analyst agent."""
+    """create the strategic business analyst agent."""
     return Agent(
         role="Strategic Business Analyst",
         goal=(
@@ -58,7 +56,7 @@ def create_analysis_agent() -> Agent:
 
 
 def create_writer_agent() -> Agent:
-    """Create the Technical Report Writer agent."""
+    """create the technical report writer agent."""
     return Agent(
         role="Technical Report Writer",
         goal=(

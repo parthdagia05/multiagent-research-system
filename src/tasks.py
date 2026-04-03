@@ -1,10 +1,8 @@
-"""Task definitions for the research crew."""
-
 from crewai import Task, Agent
 
 
 def create_research_task(agent: Agent, topic: str) -> Task:
-    """Create the research task."""
+    """create the research task."""
     return Task(
         description=(
             f"Conduct thorough research on the following topic: '{topic}'\n\n"
@@ -30,7 +28,7 @@ def create_research_task(agent: Agent, topic: str) -> Task:
 
 
 def create_analysis_task(agent: Agent, topic: str) -> Task:
-    """Create the analysis task."""
+    """create the analysis task."""
     return Task(
         description=(
             f"Analyze the research findings about '{topic}' provided by the "
@@ -57,7 +55,7 @@ def create_analysis_task(agent: Agent, topic: str) -> Task:
 
 
 def create_report_task(agent: Agent, topic: str) -> Task:
-    """Create the report writing task."""
+    """create the report writing task."""
     return Task(
         description=(
             f"Write a professional research report on '{topic}' using the "

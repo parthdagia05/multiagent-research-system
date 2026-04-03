@@ -1,5 +1,3 @@
-"""Custom tools for the research crew."""
-
 import os
 from datetime import datetime
 
@@ -8,7 +6,7 @@ from config.settings import OUTPUT_DIR, USE_SERPER
 
 
 def get_search_tool():
-    """Return the appropriate search tool based on available API keys."""
+    """return the appropriate search tool based on available API keys."""
     if USE_SERPER:
         return _serper_web_search
     return _ddg_web_search

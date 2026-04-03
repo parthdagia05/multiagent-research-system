@@ -1,18 +1,14 @@
-"""Entry point for the Multi-Agent Research System."""
-
 import sys
 import os
 
-# Fix Windows console encoding for Unicode characters
+# fix Windows console encoding for unicode characters
 os.environ["PYTHONIOENCODING"] = "utf-8"
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-# Configure litellm retry for rate limits BEFORE any imports
 os.environ["LITELLM_NUM_RETRIES"] = "10"
 
-# Add project root to path so config/ and src/ are importable
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from rich.console import Console
@@ -26,7 +22,7 @@ console = Console()
 
 
 def print_banner():
-    """Display the welcome banner."""
+    """display the welcome banner."""
     from config.settings import GROQ_MODEL
     banner = (
         "[bold cyan]Multi-Agent Research System[/bold cyan]\n"
@@ -39,7 +35,7 @@ def print_banner():
 
 
 def validate_environment():
-    """Check that required environment variables are set."""
+    """check that required environment variables are set."""
     from dotenv import load_dotenv
     load_dotenv()
 
@@ -60,7 +56,7 @@ def validate_environment():
 
 
 def run():
-    """Main execution flow."""
+    """main execution flow."""
     print_banner()
     validate_environment()
 
@@ -91,7 +87,7 @@ def run():
         console.print("[bold green]Starting research crew...[/bold green]")
         console.print("[dim]Watch the agents collaborate below:\n[/dim]")
 
-        # Retry logic for Groq rate limits (free tier: 12k TPM)
+        # retry on groq rate limits
         max_retries = 3
         for attempt in range(max_retries):
             try:
@@ -109,16 +105,13 @@ def run():
                 else:
                     raise
 
-        # Display results
         console.print()
         console.print(Panel("[bold green]Research Complete![/bold green]", border_style="green"))
         console.print()
 
-        # Show the report in terminal
         report_text = str(result)
         console.print(Markdown(report_text))
 
-        # Also save a copy with standard name
         from config.settings import OUTPUT_DIR
         os.makedirs(OUTPUT_DIR, exist_ok=True)
         report_path = os.path.join(OUTPUT_DIR, "report.md")
